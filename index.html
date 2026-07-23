@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NameMaster Pro - Generador de Nombres con Diseños y Emojis</title>
+    <!-- Fuentes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #090d16;
+            --bg-surface: #111827;
+            --bg-card: #1f2937;
+            --border-color: #374151;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --accent: #ec4899;
+            --success: #10b981;
+            --gradient: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #f59e0b 100%);
+            --radius: 16px;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        [data-theme="light"] {
+            --bg-base: #f3f4f6;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --border-color: #e5e7eb;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #db2777;
+            --success: #059669;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.3s ease, color 0.3s ease, border 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* HERO CARD */
+        .hero-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 25px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .hero-card h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .hero-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            flex: 1;
+            background: var(--bg-base);
+            border: 2px solid var(--border-color);
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0 24px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        /* ACCESOS RÁPIDOS EMOJIS & SÍMBOLOS */
+        .quick-toolbar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .quick-toolbar::-webkit-scrollbar { display: none; }
+
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        .chip:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* PESTAÑAS DE CATEGORÍAS */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* TARJETAS DE RESULTADOS */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media(min-width: 640px) {
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .result-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .result-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow: hidden;
+            flex: 1;
+            margin-right: 12px;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .result-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        .btn-action {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-action:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* TOAST FLOTANTE */
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                ✨ NameMaster Pro
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="theme-toggle" title="Cambiar Tema">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- CAJA DE ENTRADA -->
+        <div class="hero-card">
+            <h1>Generador Pro de Nombres & Diseños</h1>
+            <p>Crea nombres con fuentes estéticas, emojis épicos, símbolos y estilos para Free Fire, redes sociales y apodos.</p>
+            
+            <div class="input-group">
+                <input type="text" id="name-input" placeholder="Escribe tu nombre o apodo..." value="AlexPRO">
+                <button class="btn-primary" id="generate-btn">Generar</button>
+            </div>
+
+            <!-- BOTONES RÁPIDOS DE EMOJIS Y SÍMBOLOS -->
+            <div class="quick-toolbar">
+                <span class="chip" onclick="insertSymbol('👑')">👑 Rey</span>
+                <span class="chip" onclick="insertSymbol('🔥')">🔥 Fuego</span>
+                <span class="chip" onclick="insertSymbol('⚡')">⚡ Rayo</span>
+                <span class="chip" onclick="insertSymbol('💀')">💀 Calavera</span>
+                <span class="chip" onclick="insertSymbol('💎')">💎 Diamante</span>
+                <span class="chip" onclick="insertSymbol('🐉')">🐉 Dragón</span>
+                <span class="chip" onclick="insertSymbol('★')">★ Estrella</span>
+                <span class="chip" onclick="insertSymbol('✿')">✿ Flor</span>
+                <span class="chip" onclick="insertSymbol('🥷')">🥷 Ninja</span>
+                <span class="chip" onclick="insertSymbol('⚜️')">⚜️ Escudo</span>
+            </div>
+        </div>
+
+        <!-- PESTAÑAS DE CATEGORÍAS -->
+        <div class="tabs" id="category-tabs">
+            <button class="tab-btn active" data-cat="all">🌟 Todos</button>
+            <button class="tab-btn" data-cat="gaming">🎮 Gaming & FF</button>
+            <button class="tab-btn" data-cat="aesthetic">🌸 Aesthetic</button>
+            <button class="tab-btn" data-cat="vip">👑 VIP & Lujo</button>
+            <button class="tab-btn" data-cat="symbols">⚡ Símbolos Chulos</button>
+            <button class="tab-btn" data-cat="cute">💖 Kawaii / Cute</button>
+        </div>
+
+        <!-- LISTA DE RESULTADOS -->
+        <h3 class="section-title">Resultados Generados</h3>
+        <div class="results-grid" id="results-grid">
+            <!-- Se llena con JavaScript -->
+        </div>
+
+    </div>
+
+    <!-- NOTIFICACIÓN COPIADO -->
+    <div id="toast">✅ ¡Copiado al portapapeles!</div>
+
+    <script>
+        const nameInput = document.getElementById('name-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const resultsGrid = document.getElementById('results-grid');
+        const themeToggle = document.getElementById('theme-toggle');
+        const toast = document.getElementById('toast');
+        const tabs = document.querySelectorAll('.tab-btn');
+
+        let currentCategory = 'all';
+
+        // Cambiar Tema Claro / Oscuro
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+        });
+
+        // Insertar símbolos rápidos al hacer clic
+        window.insertSymbol = function(sym) {
+            nameInput.value += sym;
+            generateNames();
+        }
+
+        // Mapas de fuentes Unicode
+        const fontMaps = {
+            sansBold: { a: '𝗮', b: '𝗯', c: '𝗰', d: '𝗱', e: '𝗲', f: '𝗳', g: '𝗴', h: '𝗵', i: '𝗶', j: '𝗷', k: '𝗸', l: '𝗹', m: '𝗺', n: '𝗻', o: '𝗼', p: '𝗽', q: '𝗾', r: '𝗿', s: '𝘀', t: '𝘁', u: '𝘂', v: '𝘃', w: '𝘄', x: '𝘅', y: '𝘆', z: '𝘇', A: '𝗔', B: '𝗕', C: '𝗖', D: '𝗗', E: '𝗘', F: '𝗙', G: '𝗚', H: '𝗛', I: '𝗜', J: '𝗝', K: '𝗞', L: '𝗟', M: '𝗠', N: '𝗡', O: '𝗢', P: '𝗣', Q: '𝑄', R: '𝗥', S: '𝗦', T: '𝗧', U: '𝗨', V: '𝗩', W: '𝗪', X: '𝗫', Y: '𝗬', Z: '𝗭' },
+            serifItalic: { a: '𝑎', b: '𝑏', c: '𝑐', d: '𝑑', e: '𝑒', f: '𝑓', g: '𝑔', h: 'ℎ', i: '𝑖', j: '𝑗', k: '𝑘', l: '𝑙', m: '𝑚', n: '𝑛', o: '𝑜', p: '𝑝', q: '𝑞', r: '𝑟', s: '𝑠', t: '𝑡', u: '𝑢', v: '𝑣', w: '𝑤', x: '𝑥', y: '𝑦', z: '𝑧', A: '𝐴', B: '𝐵', C: '𝐶', D: '𝐷', E: '𝐸', F: '𝐹', G: '𝐺', H: '𝐻', I: '𝐼', J: '𝐽', K: '𝐾', L: '𝐿', M: '𝑀', N: '𝑁', O: '𝑂', P: '𝑃', Q: '𝑄', R: '𝑅', S: '𝑆', T: '𝑇', U: '𝑈', V: '𝑉', W: '𝑊', X: '𝑋', Y: '𝑌', Z: '𝑍' },
+            gothic: { a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦', j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯', s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷', A: '𝔄', B: '𝔅', C: 'ℭ', D: '𝔇', E: '𝔈', F: '𝔉', G: '𝔊', H: 'ℌ', I: 'ℑ', J: '𝔍', K: '𝔎', L: '𝔏', M: '𝔐', N: '𝔑', O: '𝔒', P: '𝔓', Q: '𝔔', R: 'ℜ', S: '𝔖', T: '𝔗', U: '𝔘', V: '𝔙', W: '𝔚', X: '𝔛', Y: '𝔜', Z: 'ℨ' },
+            circle: { a: 'ⓐ', b: 'ⓑ', c: 'ⓒ', d: 'ⓓ', e: 'ⓔ', f: 'ⓕ', g: 'ⓖ', h: 'ⓗ', i: 'ⓘ', j: 'ⓙ', k: 'ⓚ', l: 'ⓛ', m: 'ⓜ', n: 'ⓝ', o: 'ⓞ', p: 'ⓟ', q: 'ⓠ', r: 'ⓡ', s: 'ⓢ', t: 'ⓣ', u: 'ⓤ', v: 'ⓥ', w: 'ⓦ', x: 'ⓧ', y: 'ⓨ', z: 'ⓩ', A: 'Ⓐ', B: 'Ⓑ', C: 'Ⓒ', D: 'Ⓓ', E: 'Ⓔ', F: 'Ⓕ', G: 'Ⓖ', H: 'Ⓗ', I: 'Ⓘ', J: 'Ⓙ', K: 'Ⓚ', L: 'Ⓛ', M: 'Ⓜ', N: 'Ⓝ', O: 'Ⓞ', P: 'Ⓟ', Q: 'Ⓠ', R: 'Ⓡ', S: 'Ⓢ', T: 'Ⓣ', U: 'Ⓤ', V: 'Ⓥ', W: 'Ⓦ', X: 'Ⓧ', Y: 'Ⓨ', Z: 'Ⓩ' }
+        };
+
+        function transformText(text, map) {
+            return text.split('').map(char => map[char] || char).join('');
+        }
+
+        // Generar combinaciones de nombres
+        function generateNames() {
+            const rawText = nameInput.value.trim() || 'User';
+            
+            const boldText = transformText(rawText, fontMaps.sansBold);
+            const italicText = transformText(rawText, fontMaps.serifItalic);
+            const gothicText = transformText(rawText, fontMaps.gothic);
+            const circleText = transformText(rawText, fontMaps.circle);
+            
+            const list = [
+                { category: 'gaming', label: 'Estilo Free Fire 1', text: `꧁༺ ${rawText} ༺꧂` },
+                { category: 'gaming', label: 'Estilo Gaming Pro', text: `⚡乂${boldText}乂⚡` },
+                { category: 'gaming', label: 'Calavera & Fuego', text: `💀🔥 ${rawText} 🔥💀` },
+                { category: 'gaming', label: 'Ninja Assasin', text: `🥷⚔️ [${rawText}] ⚔️🥷` },
+                { category: 'aesthetic', label: 'Aesthetic Suave', text: `✨ ˗ˏˋ ${rawText} ´ˎ˗ ✨` },
+                { category: 'aesthetic', label: 'Flor Aesthetic', text: `✿ 𝒿𝓊𝓈𝓉_${rawText} ✿` },
+                { category: 'aesthetic', label: 'Cursiva Elegante', text: `✨ ${italicText} ✨` },
+                { category: 'vip', label: 'Corona VIP Lujo', text: `👑 ⦗ ${boldText} ⦘ 👑` },
+                { category: 'vip', label: 'Diamante Exclusivo', text: `💎💎 ${rawText.toUpperCase()} 💎💎` },
+                { category: 'vip', label: 'Escudo Real', text: `⚜️ ${gothicText} ⚜️` },
+                { category: 'symbols', label: 'Círculos Unicode', text: `${circleText}` },
+                { category: 'symbols', label: 'Líneas Épicas', text: `──═ 𝓡 ${rawText} 𝓡 ═──` },
+                { category: 'symbols', label: 'Alas de Ángel', text: `ʚĭɞ ${rawText} ʚĭɞ` },
+                { category: 'cute', label: 'Kawaii Corazón', text: `💖 (づ˶•༝•˶)づ ${rawText}` },
+                { category: 'cute', label: 'Estrellitas Tiernas', text: `✨🌟 ${rawText} 🌟✨` },
+                { category: 'cute', label: 'Gatitos 🐾', text: `🐾 ${rawText} 🐾` }
+            ];
+
+            const filtered = currentCategory === 'all' 
+                ? list 
+                : list.filter(item => item.category === currentCategory);
+
+            resultsGrid.innerHTML = '';
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                card.innerHTML = `
+                    <div class="result-info">
+                        <span class="result-label">${item.label}</span>
+                        <span class="result-text">${item.text}</span>
+                    </div>
+                    <button class="btn-action" onclick="copyText('${item.text.replace(/'/g, "\\'")}')">Copiar</button>
+                `;
+                resultsGrid.appendChild(card);
+            });
+        }
+
+        // Función Copiar al Portapapeles con Toast
+        window.copyText = function(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        generateBtn.addEventListener('click', generateNames);
+        nameInput.addEventListener('keyup', (e) => {
+            if(e.key === 'Enter') generateNames();
+        });
+
+        // Cambio de categorías (pestañas)
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCategory = tab.getAttribute('data-cat');
+                generateNames();
+            });
+        });
+
+        // Generar al cargar la página
+        generateNames();
+    </script>
+</body>
+</html>
